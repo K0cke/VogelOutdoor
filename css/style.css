@@ -1,0 +1,717 @@
+:root {
+  --accent-color: #C59B48;
+  --accent-hover: #B08738;
+  --accent-text: #121512;
+}
+
+body.theme-teal {
+  --accent-color: #1E88A8;
+  --accent-hover: #176E89;
+  --accent-text: #FFFFFF;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #F4F3EE;
+  color: #141714;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .font-tactical {
+  font-family: 'Oswald', sans-serif;
+  letter-spacing: 0.03em;
+}
+
+/* Suptilna topografska tekstura */
+.topo-bg {
+  background-color: #121512;
+  background-image: url("data:image/svg+xml,%3Csvg width='600' height='600' viewBox='0 0 600 600' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C59B48' stroke-opacity='0.09' stroke-width='1.2'%3E%3Cpath d='M-50 80 C 80 20, 180 140, 310 90 C 440 40, 520 150, 650 100'/%3E%3Cpath d='M-50 150 C 90 100, 190 210, 330 160 C 470 110, 530 220, 650 170'/%3E%3Cpath d='M-50 230 C 60 190, 210 290, 350 240 C 490 190, 540 280, 650 250'/%3E%3Cpath d='M-50 320 C 110 270, 200 370, 340 330 C 480 290, 530 380, 650 340'/%3E%3Cpath d='M-50 410 C 80 370, 220 460, 360 410 C 500 360, 550 450, 650 420'/%3E%3Cpath d='M-50 500 C 100 460, 190 550, 330 510 C 470 470, 540 560, 650 520'/%3E%3Cellipse cx='420' cy='190' rx='110' ry='65' transform='rotate(-15 420 190)'/%3E%3Cellipse cx='420' cy='190' rx='75' ry='42' transform='rotate(-15 420 190)'/%3E%3Cellipse cx='420' cy='190' rx='40' ry='20' transform='rotate(-15 420 190)'/%3E%3Cellipse cx='160' cy='430' rx='130' ry='70' transform='rotate(12 160 430)'/%3E%3Cellipse cx='160' cy='430' rx='85' ry='45' transform='rotate(12 160 430)'/%3E%3Cellipse cx='160' cy='430' rx='42' ry='22' transform='rotate(12 160 430)'/%3C/g%3E%3C/svg%3E");
+  background-size: 600px 600px;
+}
+
+/* Dugmad */
+.btn-accent {
+  background-color: var(--accent-color);
+  color: var(--accent-text);
+  transition: all 0.2s ease;
+}
+
+.btn-accent:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.text-accent {
+  color: var(--accent-color);
+}
+
+.border-accent {
+  border-color: var(--accent-color);
+}
+
+/* Hero slider */
+.hero-slide {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.75s ease-in-out, visibility 0.75s ease-in-out;
+}
+
+.hero-slide.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hero-slide img {
+  filter: saturate(0.78) contrast(1.08);
+}
+
+/* Hover efekti na proizvodima i kategorijama */
+.product-card:hover .product-img {
+  transform: scale(1.045);
+}
+
+.category-card:hover .category-img {
+  transform: scale(1.055);
+}
+
+/* Kontakt forma */
+.contact-field {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 0.375rem;
+  background: #151A15;
+  color: #F4F3EE;
+  padding: 0.85rem 1rem;
+  font: inherit;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.contact-field::placeholder {
+  color: #92988F;
+}
+
+.contact-field:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-color) 18%, transparent);
+  background: #101410;
+}
+
+/* =========================================
+   LEAFLET / OPENSTREETMAP MAPA
+   ========================================= */
+
+.contact-map {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  min-height: 320px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 0.65rem;
+  background: #202620;
+}
+
+/* Kontejner interaktivne mape */
+#outdoor-map {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  z-index: 1;
+  background-color: #202620;
+}
+
+/* Leaflet mapa popunjava ceo kontejner */
+#outdoor-map.leaflet-container {
+  width: 100%;
+  height: 100%;
+  font-family: 'Inter', sans-serif;
+  background-color: #202620;
+}
+
+/* Kontrole mape */
+#outdoor-map .leaflet-control-zoom a {
+  color: #141714;
+}
+
+#outdoor-map .leaflet-popup-content-wrapper,
+#outdoor-map .leaflet-popup-tip {
+  background: #181C18;
+  color: #F4F3EE;
+}
+
+#outdoor-map .leaflet-popup-content {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+}
+
+/* Link za otvaranje Google Maps */
+.map-fallback-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--accent-color);
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.map-fallback-link:hover {
+  color: #E0B968;
+}
+
+/* Kartice lokacija */
+.location-card {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.55rem;
+  background: rgba(255, 255, 255, 0.045);
+  padding: 1rem;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #121512;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333A33;
+  border-radius: 4px;
+}
+
+/* Mobilni uređaji */
+@media (max-width: 640px) {
+  .contact-map {
+    height: 320px;
+    min-height: 320px;
+  }
+
+  #outdoor-map {
+    height: 100%;
+    min-height: 320px;
+  }
+}
+
+/* Tableti */
+@media (min-width: 641px) and (max-width: 1023px) {
+  .contact-map {
+    height: 340px;
+    min-height: 340px;
+  }
+}
+
+
+
+
+/* =====================================================
+   MOBILNI PRIKAZ – RESPONSIVE OPTIMIZACIJA
+   Desktop izgled ostaje nepromenjen.
+   ===================================================== */
+
+@media (max-width: 767px) {
+  body {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  #najpopularniji, #kategorije, #specijalna-ponuda, #lokacije {
+    scroll-margin-top: 76px;
+  }
+
+  #najpopularniji, #kategorije, #specijalna-ponuda {
+    padding-top: 44px;
+    padding-bottom: 44px;
+  }
+
+  #lokacije {
+    padding-top: 44px;
+    padding-bottom: 44px;
+  }
+
+  /* HEADER */
+  header > div:first-child {
+    height: 68px;
+    min-height: 68px;
+  }
+
+  header > div:first-child > a {
+    gap: 9px;
+  }
+
+  header > div:first-child > a .font-tactical.text-2xl {
+    font-size: 21px;
+  }
+
+  header > div:first-child > div:last-child {
+    gap: 3px;
+  }
+
+  header > div:first-child > div:last-child > button {
+    padding: 8px;
+  }
+
+  /* PRETRAGA */
+  #search-drawer > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  #search-input {
+    flex: 1 0 100%;
+    min-width: 0;
+  }
+
+  /* HERO */
+  section.relative.topo-bg.text-white {
+    min-height: 540px;
+  }
+
+  section.relative.topo-bg.text-white > div.relative.z-10 {
+    padding-top: 54px;
+    padding-bottom: 54px;
+  }
+
+  #hero-title {
+    font-size: clamp(2rem, 9vw, 3rem);
+    line-height: 1.06;
+    overflow-wrap: anywhere;
+  }
+
+  #hero-subtitle {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  section.relative.topo-bg.text-white .pt-2.flex.flex-wrap {
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  section.relative.topo-bg.text-white .pt-2.flex.flex-wrap > button,
+  section.relative.topo-bg.text-white .pt-2.flex.flex-wrap > a {
+    min-height: 48px;
+    padding: 13px 16px;
+    justify-content: center;
+    font-size: 12px;
+  }
+
+  /* PROIZVODI – DVE KOLONE */
+  #popular-products-grid,
+  #sale-products-grid,
+  #catalog-modal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    align-items: stretch;
+  }
+
+  .product-card {
+    min-width: 0;
+    height: 100%;
+    border-radius: 9px;
+  }
+
+  .product-card > div:first-child > div:first-child {
+    height: 148px !important;
+  }
+
+  .product-card .product-img {
+    padding: 9px !important;
+    object-fit: contain;
+  }
+
+  .product-card > div:first-child > div:nth-child(2) {
+    padding: 11px 11px 7px !important;
+  }
+
+  .product-card > div:first-child > div:nth-child(2) > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 4px 7px;
+    font-size: 9px;
+    line-height: 1.35;
+  }
+
+  .product-card .text-emerald-700 {
+    font-size: 9px;
+  }
+
+  .product-card h3 {
+    margin-top: 7px;
+    min-height: 34px;
+    font-size: 12px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .product-card > div:last-child {
+    padding: 5px 11px 11px !important;
+  }
+
+  .product-card > div:last-child > div {
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 3px 6px;
+    margin-bottom: 9px;
+  }
+
+  .product-card .font-tactical.text-xl {
+    font-size: 15px;
+    line-height: 1.25;
+  }
+
+  .product-card > div:last-child > button {
+    width: 100%;
+    min-height: 38px;
+    padding: 9px 6px !important;
+    font-size: 9px;
+    line-height: 1.25;
+    letter-spacing: 0.04em;
+    white-space: normal;
+  }
+
+  /* KATEGORIJE – HORIZONTALNE KARTICE */
+  #kategorije .max-w-7xl > .grid {
+    gap: 12px !important;
+  }
+
+  #kategorije .category-card {
+    display: grid !important;
+    grid-template-columns: 112px minmax(0, 1fr);
+    min-width: 0;
+    min-height: 148px;
+    border-radius: 9px;
+  }
+
+  #kategorije .category-card > div:first-child {
+    width: 100%;
+    height: auto !important;
+    min-height: 148px;
+  }
+
+  #kategorije .category-card .category-img {
+    height: 100%;
+    min-height: 148px;
+    object-fit: cover;
+  }
+
+  #kategorije .category-card > div:nth-child(2) {
+    min-width: 0;
+    padding: 12px !important;
+  }
+
+  #kategorije .category-card > div:nth-child(2) > div:first-child > span {
+    font-size: 9px;
+    line-height: 1.3;
+  }
+
+  #kategorije .category-card h3 {
+    font-size: 18px;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  #kategorije .category-card p {
+    margin-top: 6px;
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  #kategorije .category-card > div:nth-child(2) > div:last-child {
+    gap: 7px;
+    margin-top: 10px;
+    padding-top: 9px;
+    font-size: 9px;
+    line-height: 1.3;
+  }
+
+  /* SPECIJALNA PONUDA */
+  #specijalna-ponuda > div:first-child {
+    padding: 25px 20px;
+    margin-bottom: 30px;
+    border-radius: 10px;
+  }
+
+  #specijalna-ponuda > div:first-child h2 {
+    font-size: clamp(1.8rem, 8vw, 2.5rem);
+    line-height: 1.1;
+  }
+
+  #specijalna-ponuda > div:first-child p {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  /* TRAKA POGODNOSTI */
+  section.bg-white > div > div {
+    gap: 10px;
+  }
+
+  section.bg-white > div > div > div {
+    padding: 12px 8px;
+  }
+
+  section.bg-white > div > div > div h3 {
+    font-size: 14px;
+    line-height: 1.25;
+  }
+
+  section.bg-white > div > div > div p {
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  /* LOKACIJE I KONTAKT */
+  #lokacije .location-card {
+    min-width: 0;
+    padding: 12px;
+  }
+
+  #lokacije .location-card p:nth-child(2) {
+    font-size: 13px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  #lokacije .contact-field {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  #lokacije textarea.contact-field {
+    min-height: 120px;
+  }
+
+  /* KATALOG MODAL */
+  #catalog-modal {
+    padding: 8px !important;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  #catalog-modal > div {
+    width: 100%;
+    max-width: 100%;
+    height: 94vh;
+    height: 94dvh;
+    max-height: 94dvh;
+    min-height: 0;
+    border-radius: 11px;
+  }
+
+  #catalog-modal > div > div:first-child {
+    flex: 0 0 auto;
+    gap: 10px;
+    padding: 13px 14px;
+  }
+
+  #catalog-modal-title {
+    font-size: 17px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  #catalog-modal > div > div:first-child button {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+  }
+
+  #catalog-modal > div > div:nth-child(2) {
+    flex: 0 0 auto;
+    gap: 7px;
+    padding: 9px 10px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  #catalog-modal > div > div:nth-child(2)::-webkit-scrollbar {
+    display: none;
+  }
+
+  #catalog-modal > div > div:nth-child(2) > button {
+    flex: 0 0 auto;
+    padding: 7px 10px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  #catalog-modal-grid {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 12px !important;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    align-content: start;
+  }
+
+  #catalog-modal-grid > p {
+    grid-column: 1 / -1;
+  }
+
+  /* KORPA */
+  #cart-drawer > div {
+    width: 100%;
+    max-width: 100%;
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  #cart-drawer > div > div:first-child {
+    padding: 15px 18px;
+  }
+
+  #cart-items {
+    min-height: 0;
+    padding: 14px !important;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #cart-items > div {
+    gap: 10px;
+    padding: 10px;
+  }
+
+  #cart-items img {
+    flex: 0 0 58px;
+    width: 58px;
+    height: 58px;
+  }
+
+  #cart-drawer > div > div:last-child {
+    padding: 16px;
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+
+  #cart-drawer > div > div:last-child button {
+    min-height: 46px;
+    font-size: 12px;
+  }
+
+  /* TOAST */
+  #toast {
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: auto;
+    max-width: calc(100vw - 24px);
+    justify-content: center;
+  }
+}
+
+/* VEOMA USKI TELEFONI */
+@media (max-width: 359px) {
+  #popular-products-grid,
+  #sale-products-grid,
+  #catalog-modal-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .product-card > div:first-child > div:first-child {
+    height: 185px !important;
+  }
+
+  #kategorije .category-card {
+    grid-template-columns: 94px minmax(0, 1fr);
+  }
+
+  #kategorije .category-card > div:first-child,
+  #kategorije .category-card .category-img {
+    min-height: 160px;
+  }
+}
+
+
+/* =========================================
+   MOBILNA OPTIMIZACIJA HERO FOTOGRAFIJA
+   ========================================= */
+
+@media (max-width: 767px) {
+
+  /* Uklanjanje dodatnog uvećanja */
+  .hero-slide img {
+    transform: none !important;
+    object-fit: cover !important;
+    opacity: 0.55 !important;
+    filter: saturate(0.85) contrast(1.05);
+  }
+
+  /* Pozicioniranje fotografija */
+  .hero-slide[data-slide="0"] img {
+    object-position: 62% center !important;
+  }
+
+  .hero-slide[data-slide="1"] img {
+    object-position: 58% center !important;
+  }
+
+  .hero-slide[data-slide="2"] img {
+    object-position: 55% center !important;
+  }
+
+  /* Malo blaži tamni sloj preko fotografija */
+  .hero-slide > div {
+    background-image: linear-gradient(
+      90deg,
+      rgba(18, 21, 18, 0.78) 0%,
+      rgba(18, 21, 18, 0.58) 55%,
+      rgba(18, 21, 18, 0.32) 100%
+    ) !important;
+  }
+}
+
+/* =========================================
+   MOBILNA GORNJA INFORMATIVNA TRAKA
+   ========================================= */
+
+.top-info-bar {
+  border-bottom: none !important;
+}
+
+header {
+  border-top: none !important;
+  margin-top: -1px;
+}
+
+/* =========================================
+   MOBILNA GORNJA INFORMATIVNA TRAKA
+   ========================================= */
+
+@media (max-width: 767px) {
+
+  body > div:first-child > div.max-w-7xl {
+    height: auto !important;
+    min-height: 38px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  body > div:first-child > div.max-w-7xl > div:first-child {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    align-items: flex-start;
+    font-size: 10px;
+    line-height: 1.45;
+    letter-spacing: 0.04em;
+  }
+
+  body > div:first-child > div.max-w-7xl > div:first-child span:last-child {
+    white-space: normal;
+  }
+}
