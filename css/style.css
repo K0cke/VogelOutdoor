@@ -673,17 +673,13 @@ h1, h2, h3, .font-tactical {
   }
 }
 
-/* =========================================
-   MOBILNA GORNJA INFORMATIVNA TRAKA
-   ========================================= */
-
 .top-info-bar {
-  border-bottom: none !important;
+  background-color: #0C0E0C;
 }
 
 header {
-  border-top: none !important;
-  margin-top: -1px;
+  border-top: none;
+  margin-top: 0;
 }
 
 /* =========================================
@@ -691,6 +687,9 @@ header {
    ========================================= */
 
 @media (max-width: 767px) {
+  .top-info-bar {
+    border-bottom: none !important;
+  }
 
   body > div:first-child > div.max-w-7xl {
     height: auto !important;
